@@ -8,19 +8,24 @@
   <link rel="icon" href="icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1.1.0">
 </head>
 <body>
-  <main>
-    <header>
-      <a href="./"><img src="icon.png" alt="Logo Valfy"></a>
-      <div>
-        <a href="./"><strong>Valfy</strong></a>
-        <span>Kebijakan Privasi</span>
-      </div>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="icon.png" alt="Logo Valfy">
+        <div>
+          <strong>Valfy</strong>
+          <span>Kebijakan Privasi</span>
+        </div>
+      </a>
+      <a class="btn btn-outline btn-sm" href="./">Kembali ke Beranda</a>
+    </div>
+  </header>
 
+  <main class="doc">
     <div class="card">
       <h1>Kebijakan Privasi</h1>
       <p class="muted">Berlaku sejak 3 November 2026</p>
@@ -98,11 +103,16 @@
       <h2>Kontak</h2>
       <p>Pertanyaan tentang privasi bisa dikirim ke <a href="mailto:ulalabeddu@gmail.com">ulalabeddu@gmail.com</a>.</p>
     </div>
-
-    <footer>
-      <a href="./">Beranda</a>
-      <span>© 2026 Udaynism</span>
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Udaynism</span>
+      <div class="footer-links">
+        <a href="./">Beranda</a>
+        <a href="https://github.com/Udaynism/valfy-site/releases">Riwayat Rilis</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

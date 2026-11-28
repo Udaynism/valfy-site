@@ -8,19 +8,24 @@
   <link rel="icon" href="icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1.1.0">
 </head>
 <body>
-  <main>
-    <header>
-      <a href="index.html"><img src="icon.png" alt="Logo Valfy"></a>
-      <div>
-        <a href="index.html"><strong>Valfy</strong></a>
-        <span>Statistik unduhan rilis (GitHub Releases)</span>
-      </div>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="icon.png" alt="Logo Valfy">
+        <div>
+          <strong>Valfy</strong>
+          <span>Statistik Unduhan</span>
+        </div>
+      </a>
+      <a class="btn btn-outline btn-sm" href="./">Kembali ke Beranda</a>
+    </div>
+  </header>
 
+  <main class="doc">
     <div class="card">
       <h1>Statistik Unduhan</h1>
       <p class="muted" id="status">Memuat data dari GitHub Releases…</p>
@@ -42,17 +47,22 @@
 
       <div id="details"></div>
 
-      <div class="actions" style="margin-top: 18px;">
-        <button class="btn btn-outline" type="button" id="refresh">Muat ulang</button>
-        <a class="btn btn-outline" href="https://github.com/Udaynism/valfy-site/releases">Buka GitHub Releases</a>
+      <div class="hero-actions" style="margin-top: 20px; margin-bottom: 0;">
+        <button class="btn btn-outline btn-sm" type="button" id="refresh">Muat ulang</button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Udaynism/valfy-site/releases">Buka GitHub Releases</a>
       </div>
     </div>
-
-    <footer>
-      <a href="index.html">Kembali ke Beranda</a>
-      <span>© 2026 Udaynism</span>
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Udaynism</span>
+      <div class="footer-links">
+        <a href="./">Beranda</a>
+        <a href="privasi.html">Kebijakan Privasi</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     const API_URL = 'https://api.github.com/repos/Udaynism/valfy-site/releases';
