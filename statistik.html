@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Statistik Unduhan · Valfy</title>
+  <link rel="icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <a href="index.html"><img src="icon.png" alt="Logo Valfy"></a>
+      <div>
+        <a href="index.html"><strong>Valfy</strong></a>
+        <span>Statistik unduhan rilis (GitHub Releases)</span>
+      </div>
+    </header>
+
+    <div class="card">
+      <h1>Statistik Unduhan</h1>
+      <p class="muted" id="status">Memuat data dari GitHub Releases…</p>
+
+      <div class="stats-grid" id="summary" hidden>
+        <div class="stat-card">
+          <div class="stat-label">Total unduhan APK</div>
+          <div class="stat-value" id="apk-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total unduhan Panduan PDF</div>
+          <div class="stat-value" id="pdf-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Jumlah rilis</div>
+          <div class="stat-value" id="release-count">0</div>
+        </div>
+      </div>
+
+      <div id="details"></div>
+
+      <div class="actions" style="margin-top: 18px;">
+        <button class="btn btn-outline" type="button" id="refresh">Muat ulang</button>
+        <a class="btn btn-outline" href="https://github.com/Udaynism/valfy-site/releases">Buka GitHub Releases</a>
+      </div>
+    </div>
+
+    <footer>
+      <a href="index.html">Kembali ke Beranda</a>
+      <span>© 2026 Udaynism</span>
+    </footer>
+  </main>
+
+  <script>
+    const API_URL = 'https://api.github.com/repos/Udaynism/valfy-site/releases';
+    const fmt = new Intl.NumberFormat('id-ID');
+
+    function formatSize(bytes) {
+      return `${(bytes / (1024 * 1024)).toFixed(1).replace('.', ',')} MB`;
+    }
+
+    function formatDate(iso) {
+      return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    async function loadStats() {
+      const status = document.getElementById('status');
+      const summary = document.getElementById('summary');
+      const details = document.getElementById('details');
+      status.textContent = 'Memuat data dari GitHub Releases…';
+      details.innerHTML = '';
+
+      try {
+        const res = await fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const releases = await res.json();
+
+        if (!Array.isArray(releases) || releases.length === 0) {
+          summary.hidden = true;
+          status.textContent = 'Belum ada rilis yang dipublikasikan di Udaynism/valfy-site.';
+          return;
+        }
+
+        let apkTotal = 0;
+        let pdfTotal = 0;
+
+        for (const rel of releases) {
+          const section = document.createElement('section');
+          const heading = document.createElement('h2');
+          heading.textContent = `${rel.name || rel.tag_name} (${formatDate(rel.published_at || rel.created_at)})`;
+          section.appendChild(heading);
+
+          const assets = rel.assets || [];
+          if (assets.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'muted';
+            empty.textContent = 'Belum ada file terlampir di rilis ini.';
+            section.appendChild(empty);
+          } else {
+            const table = document.createElement('table');
+            table.className = 'release-table';
+            table.innerHTML = '<thead><tr><th>File</th><th class="num">Ukuran</th><th class="num">Unduhan</th></tr></thead>';
+            const tbody = document.createElement('tbody');
+
+            for (const asset of assets) {
+              if (asset.name.toLowerCase().endsWith('.apk')) apkTotal += asset.download_count;
+              if (asset.name.toLowerCase().endsWith('.pdf')) pdfTotal += asset.download_count;
+
+              const tr = document.createElement('tr');
+              const tdName = document.createElement('td');
+              const link = document.createElement('a');
+              link.href = asset.browser_download_url;
+              link.textContent = asset.name;
+              tdName.appendChild(link);
+
+              const tdSize = document.createElement('td');
+              tdSize.className = 'num';
+              tdSize.textContent = formatSize(asset.size);
+
+              const tdCount = document.createElement('td');
+              tdCount.className = 'num';
+              tdCount.innerHTML = `<strong>${fmt.format(asset.download_count)}</strong>`;
+
+              tr.append(tdName, tdSize, tdCount);
+              tbody.appendChild(tr);
+            }
+            table.appendChild(tbody);
+            section.appendChild(table);
+          }
+          details.appendChild(section);
+        }
+
+        document.getElementById('apk-total').textContent = fmt.format(apkTotal);
+        document.getElementById('pdf-total').textContent = fmt.format(pdfTotal);
+        document.getElementById('release-count').textContent = fmt.format(releases.length);
+        summary.hidden = false;
+        status.textContent = `Diperbarui ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB · Data langsung dari GitHub Releases.`;
+      } catch (err) {
+        summary.hidden = true;
+        status.textContent = `Gagal memuat statistik (${err.message}). Coba muat ulang beberapa saat lagi.`;
+      }
+    }
+
+    document.getElementById('refresh').addEventListener('click', loadStats);
+    loadStats();
+  </script>
+</body>
+</html>
