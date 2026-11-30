@@ -555,6 +555,174 @@ img { max-width: 100%; display: block; }
   color: var(--text);
 }
 
+/* ---------- Feedback Section ---------- */
+.feedback-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.feedback-grid > * { min-width: 0; }
+
+.feedback-copy h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.feedback-copy p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.feedback-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--navy-tint);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--text);
+  margin: 18px 0 14px;
+}
+
+.feedback-note svg {
+  width: 18px;
+  height: 18px;
+  color: var(--navy);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.form-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label,
+.field-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-pill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.topic-pill span {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.topic-pill input:checked + span {
+  border-color: var(--navy);
+  background: var(--navy-tint);
+  color: var(--navy);
+}
+
+.topic-pill input:focus-visible + span {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 14.5px/1.5 "Plus Jakarta Sans", system-ui, sans-serif;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.textarea {
+  min-height: 116px;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--muted);
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+}
+
+.btn[disabled] {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-status {
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.form-status.success {
+  background: var(--success-tint);
+  border: 1px solid rgba(21, 128, 61, 0.28);
+  color: var(--success);
+}
+
+.form-status.error {
+  background: var(--accent-tint);
+  border: 1px solid rgba(232, 89, 12, 0.28);
+  color: var(--text);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
 /* ---------- Privacy / Final CTA Banner ---------- */
 .cta-banner {
   border-radius: 24px;
@@ -762,6 +930,7 @@ main.doc {
     scroll-snap-align: start;
   }
   .two-col { grid-template-columns: 1fr; }
+  .feedback-grid { grid-template-columns: 1fr; gap: 22px; }
 }
 
 @media (max-width: 600px) {
@@ -770,6 +939,7 @@ main.doc {
   .nav-links { display: none; }
   .container { padding: 0 16px; }
   .features-grid { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: 1fr; }
   .hero-actions .btn { width: 100%; }
   .phone-back { display: none; }
   .phone-main { width: 248px; }
